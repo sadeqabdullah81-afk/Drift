@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101923">
+<title>NORTHSTAR COMMAND · School Operations</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NORTHSTAR">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23132635'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-family='sans-serif' font-size='44' font-weight='800' fill='%238bd5e7'%3ENS%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23132635'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-family='sans-serif' font-size='44' font-weight='800' fill='%238bd5e7'%3ENS%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22NORTHSTAR%20COMMAND%22%2C%22short_name%22%3A%22NORTHSTAR%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b121a%22%2C%22theme_color%22%3A%22%23101923%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520100%2520100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2722%27%2520fill%3D%27%2523132635%27%2F%3E%253Ctext%2520x%3D%2750%27%2520y%3D%2763%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27sans-serif%27%2520font-size%3D%2744%27%2520font-weight%3D%27800%27%2520fill%3D%27%25238bd5e7%27%3ENS%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%20512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+<style>
+:root{
+ --bg:#0b121a;--panel:#111d28;--panel2:#172532;--panel3:#1d3040;--line:#2a3c4b;
+ --text:#e7edf2;--muted:#91a2b1;--blue:#4da3d9;--cyan:#69c6d6;--green:#57c69a;
+ --amber:#e3b45e;--red:#e47777;--shadow:0 12px 30px #0005;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:252px 1fr}
+.sidebar{background:#0e1822;border-right:1px solid var(--line);padding:18px 13px;display:flex;flex-direction:column;gap:16px}
+.brand{display:flex;gap:11px;align-items:center;padding:5px 8px 18px;border-bottom:1px solid var(--line)}
+.brandmark{width:39px;height:39px;border:1px solid #47708a;background:linear-gradient(145deg,#24445b,#132635);border-radius:9px;display:grid;place-items:center;color:#8bd5e7;font-weight:800;letter-spacing:1px;flex-shrink:0}
+.brand strong{display:block;font-size:14px;letter-spacing:1.6px}
+.brand small{color:var(--muted);font-size:10px;letter-spacing:1.3px}
+.navlabel{font-size:10px;color:#718595;letter-spacing:1.5px;padding:0 10px;margin:5px 0}
+.nav{display:grid;gap:4px}
+.nav button{border:1px solid transparent;background:transparent;color:#aebdca;text-align:left;padding:10px 11px;border-radius:7px;display:flex;gap:11px;align-items:center}
+.nav button:hover{background:#172633;color:white}
+.nav button.active{background:#1b3446;border-color:#31536a;color:#fff}
+.nav .ico{width:18px;text-align:center;color:#83b9d1;font-size:15px}
+.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:13px 9px;color:var(--muted);font-size:11px}
+.main{min-width:0}
+.topbar{height:61px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:#0e1822;position:sticky;top:0;z-index:5}
+.crumb{color:#a7b6c3;font-size:12px;letter-spacing:.7px}
+.topright{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:11px}
+.live{display:flex;gap:7px;align-items:center;color:#85d5ad}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 9px #57c69a88}
+.content{padding:25px;max-width:1450px;margin:auto}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:700}
+h1{font-size:25px;margin:5px 0 4px;letter-spacing:.3px}
+.sub{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid #36566b;background:#1a3446;color:#e8f4fa;padding:9px 13px;border-radius:6px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:#24465c}
+.btn.primary{background:#2875a4;border-color:#398cba;color:white}
+.btn.ghost{background:transparent;border-color:var(--line);color:#c3d0d9}
+.btn.danger{background:#47282c;border-color:#774148}
+.grid{display:grid;gap:13px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow)}
+.stat{padding:16px}
+.stat .label{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}
+.stat .num{font-size:27px;font-weight:700;margin:7px 0 2px}
+.stat .hint{font-size:11px;color:#8fa4b3}
+.two{grid-template-columns:1.2fr .8fr}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.section{padding:17px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;gap:10px}
+.sectionhead h2{font-size:13px;letter-spacing:.8px;margin:0}
+.sectionhead small{color:var(--muted);font-size:10px}
+.rowitem{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #263744;align-items:center}
+.rowitem:first-of-type{border-top:0}
+.itemtitle{font-weight:600;font-size:12px}
+.itemmeta{font-size:10px;color:var(--muted);margin-top:3px}
+.badge{font-size:9px;letter-spacing:.7px;border:1px solid #3b586b;color:#9bc9df;background:#1a3040;padding:4px 7px;border-radius:4px;white-space:nowrap}
+.badge.green{color:#8ce0b7;border-color:#356a56;background:#17372e}
+.badge.amber{color:#f0ca7e;border-color:#715b32;background:#382f1e}
+.badge.red{color:#f29a9a;border-color:#704044;background:#3a2327}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th{text-align:left;color:#8296a5;font-size:9px;letter-spacing:1.1px;font-weight:600;padding:10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid #253744;font-size:11px;color:#d4dee5}
+tr:hover td{background:#162632}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#85c9e6;font-size:10px}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+input,select,textarea{background:#0d1821;color:var(--text);border:1px solid #334957;border-radius:6px;padding:10px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 2px #4da3d922}
+textarea{min-height:84px;resize:vertical}
+.field{display:grid;gap:5px;margin-bottom:12px}
+.field label{font-size:10px;color:#9eafbc;letter-spacing:.7px;text-transform:uppercase}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.full{grid-column:1/-1}
+.modalback{position:fixed;inset:0;background:#0009;z-index:30;display:none;align-items:center;justify-content:center;padding:15px}
+.modalback.show{display:flex}
+.modal{background:#12202b;border:1px solid #3a5263;border-radius:10px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:0 25px 70px #0009}
+.modalhead{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.modalhead h3{margin:0;font-size:14px;letter-spacing:.8px}
+.modalbody{padding:18px}
+.modalfoot{padding:13px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.x{background:transparent;border:0;color:#9eb0bd;font-size:20px}
+.notice{border:1px solid #3b5b70;background:#142b3a;color:#b9d9e8;padding:11px 13px;border-radius:7px;font-size:11px;margin-bottom:14px}
+.kv{display:grid;grid-template-columns:145px 1fr;gap:9px;padding:9px 0;border-bottom:1px solid #263744;font-size:11px}
+.kv span:first-child{color:var(--muted)}
+.hidden{display:none!important}
+.mobilemenu{display:none}
+footer{padding:20px 0;color:#637786;font-size:10px;text-align:center}
+
+/* Bottom Dock Mode */
+.app.dock-mode{grid-template-columns:1fr;padding-bottom:84px}
+.app.dock-mode .sidebar{
+ position:fixed;left:50%;bottom:12px;top:auto;right:auto;transform:translateX(-50%);
+ width:min(960px,calc(100% - 20px));max-height:none;flex-direction:row;align-items:center;
+ gap:6px;padding:8px 10px;border:1px solid #365368;border-radius:16px;
+ background:rgba(14,24,34,.94);backdrop-filter:blur(12px);z-index:20;
+ box-shadow:0 16px 40px #0008;overflow-x:auto
+}
+.app.dock-mode .sidebar .brand,
+.app.dock-mode .sidebar .navlabel,
+.app.dock-mode .sidebar .sidefoot{display:none}
+.app.dock-mode .sidebar > div{display:flex;align-items:center}
+.app.dock-mode .sidebar .nav{display:flex;flex-direction:row;gap:4px}
+.app.dock-mode .sidebar .nav button{
+ flex-direction:column;gap:2px;padding:7px 10px;border-radius:10px;
+ min-width:64px;text-align:center;font-size:10px;white-space:nowrap
+}
+.app.dock-mode .sidebar .nav .ico{width:auto;font-size:16px}
+.app.dock-mode .mobilemenu{display:none!important}
+.app.dock-mode footer{padding-bottom:28px}
+
+/* Printable / PDF Layer */
+.pdf-sheet{display:none}
+@media print{
+ body{background:#fff!important;color:#111!important;font-size:12px}
+ .app,.modalback{display:none!important}
+ .pdf-sheet{display:block!important;padding:24px;color:#111;background:#fff}
+ .pdf-head{border-bottom:2px solid #1b3446;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end}
+ .pdf-head h1{font-size:20px;margin:0;color:#0e1822}
+ .pdf-head small{color:#4b5d6b;font-size:11px}
+ .pdf-block{margin-bottom:18px;border:1px solid #d5dfe6;border-radius:6px;padding:12px 14px;page-break-inside:avoid}
+ .pdf-block h2{font-size:13px;margin:0 0 8px;color:#1b3446;text-transform:uppercase;letter-spacing:.6px}
+ .pdf-row{padding:6px 0;border-bottom:1px solid #edf2f5;font-size:11px}
+ .pdf-row:last-child{border-bottom:0}
+}
+
+@media(max-width:850px){
+ .app:not(.dock-mode){grid-template-columns:1fr}
+ .app:not(.dock-mode) .sidebar{position:fixed;z-index:15;inset:0 auto 0 0;width:260px;transform:translateX(-105%);transition:.2s;box-shadow:var(--shadow)}
+ .app:not(.dock-mode) .sidebar.open{transform:translateX(0)}
+ .app:not(.dock-mode) .mobilemenu{display:inline-flex}
+ .topbar{padding:0 14px}
+ .content{padding:18px 13px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two,.three{grid-template-columns:1fr}
+ .pagehead{flex-direction:column}
+}
+@media(max-width:430px){.stats{gap:8px}.stat{padding:12px}.stat .num{font-size:23px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.topright .clocklabel{display:none}}
+</style>
+</head>
+<body>
+<div class="app" id="appRoot">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandmark">NS</div><div><strong>NORTHSTAR</strong><small>COMMAND · SCHOOL OPS</small></div></div>
+ <div>
+  <div class="navlabel">COMMAND CENTER</div>
+  <nav class="nav">
+   <button class="active" data-page="dashboard"><span class="ico">▦</span>Leitstelle</button>
+   <button data-page="subjects"><span class="ico">▤</span>Fachakten</button>
+   <button data-page="lessons"><span class="ico">◷</span>Unterrichtsprotokoll</button>
+   <button data-page="tasks"><span class="ico">☷</span>Aufgabenverwaltung</button>
+   <button data-page="learning"><span class="ico">⌕</span>Lernlabor</button>
+   <button data-page="exams"><span class="ico">▣</span>Prüfungsübersicht</button>
+  </nav>
+ </div>
+ <div>
+  <div class="navlabel">DOKUMENTATION</div>
+  <nav class="nav">
+   <button data-page="reports"><span class="ico">▥</span>Berichte & Auswertung</button>
+   <button data-page="archive"><span class="ico">▧</span>Archiv</button>
+  </nav>
+ </div>
+ <div>
+  <div class="navlabel">SYSTEM</div>
+  <nav class="nav">
+   <button data-page="settings"><span class="ico">⚙</span>Einstellungen</button>
+  </nav>
+ </div>
+ <div class="sidefoot">SYSTEMVERSION 1.1.0<br>LOKALER SCHULBETRIEB · BETA</div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px"><button class="btn ghost mobilemenu" id="menuBtn">☰</button><div class="crumb" id="crumb">COMMAND CENTER / LEITSTELLE</div></div>
+  <div class="topright"><span class="live"><i class="dot"></i> SYSTEM AKTIV</span><span class="clocklabel" id="dateNow"></span><strong id="clock" style="color:#dce7ed;font-size:12px"></strong></div>
+ </header>
+ <div class="content" id="content"></div>
+</main>
+</div>
+
+<div class="pdf-sheet" id="pdfSheet"></div>
+
+<div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h3 id="modalTitle">NEUER EINTRAG</h3><button class="x" id="closeModal">×</button></div><div class="modalbody" id="modalBody"></div><div class="modalfoot" id="modalFoot"><button class="btn ghost" id="cancelModal">Abbrechen</button><button class="btn primary" id="saveModal">Eintrag speichern</button></div></div></div>
+<script>
+const KEY='northstar_command_v1';
+const defaultPrefs={navMode:'sidebar',autoDockMobile:true,startPage:'dashboard',userName:'',schoolClass:''};
+const seed={
+ subjects:[
+  {id:'NS-FACH-2026-001',name:'BWL',teacher:'',room:'',schedule:'',notes:'',active:true},
+  {id:'NS-FACH-2026-002',name:'Mathematik',teacher:'',room:'',schedule:'',notes:'',active:true},
+  {id:'NS-FACH-2026-003',name:'IT-Systeme',teacher:'',room:'',schedule:'',notes:'',active:true},
+  {id:'NS-FACH-2026-004',name:'Französisch',teacher:'',room:'',schedule:'',notes:'',active:true},
+  {id:'NS-FACH-2026-005',name:'Deutsch',teacher:'',room:'',schedule:'',notes:'',active:true},
+  {id:'NS-FACH-2026-006',name:'Religion',teacher:'',room:'',schedule:'',notes:'',active:true}
+ ],
+ lessons:[],tasks:[],learning:[],exams:[],activity:[],prefs:structuredClone(defaultPrefs)
+};
+let db=load(),page=db.prefs?.startPage||'dashboard',modalSave=null;
+
+function load(){
+ try{
+  const x=JSON.parse(localStorage.getItem(KEY));
+  if(!x||!x.subjects)return structuredClone(seed);
+  x.prefs=Object.assign(structuredClone(defaultPrefs),x.prefs||{});
+  return x;
+ }catch(e){return structuredClone(seed)}
+}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){return new Date().toISOString().slice(0,10)}
+function nextId(prefix,arr){let max=0;arr.forEach(x=>{const m=(x.id||'').match(/(\d+)$/);if(m)max=Math.max(max,+m[1])});return `${prefix}-${new Date().getFullYear()}-${String(max+1).padStart(4,'0')}`}
+function log(action,detail){db.activity.unshift({date:new Date().toISOString(),action,detail});db.activity=db.activity.slice(0,500);persist()}
+function subjectName(id){return db.subjects.find(s=>s.id===id)?.name||'Ohne Fach'}
+function badge(status){let c=status==='Erledigt'||status==='Beherrscht'||status==='Aktiv'?'green':status==='In Bearbeitung'||status==='In Arbeit'||status==='Teilweise verstanden'?'amber':status==='Offen'||status==='Noch unklar'?'red':'';return `<span class="badge ${c}">${esc(status||'OFFEN').toUpperCase()}</span>`}
+function head(kicker,title,sub,buttons=''){return `<div class="pagehead"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><div class="sub">${sub}</div></div><div class="actions">${buttons}</div></div>`}
+function btn(label,action,primary=false){return `<button class="btn ${primary?'primary':''}" data-action="${action}">${label}</button>`}
+function stat(label,n,hint){return `<div class="card stat"><div class="label">${label}</div><div class="num">${n}</div><div class="hint">${hint}</div></div>`}
+function empty(msg){return `<div class="empty">${msg}</div>`}
+function subjectSelect(){return `<option value="">Fach auswählen</option>`+db.subjects.filter(s=>s.active).map(s=>`<option value="${s.id}">${esc(s.name)} · ${s.id}</option>`).join('')}
+
+function applyLayout(){
+ const app=document.getElementById('appRoot');
+ const useDock=db.prefs.navMode==='dock'||(db.prefs.autoDockMobile&&window.innerWidth<=850);
+ app.classList.toggle('dock-mode',useDock);
+}
+
+function render(){
+ applyLayout();
+ const c=document.getElementById('content');
+ const titles={dashboard:'LEITSTELLE',subjects:'FACHREGISTER',lessons:'UNTERRICHTSPROTOKOLL',tasks:'AUFGABENVERWALTUNG',learning:'LERNLABOR',exams:'PRÜFUNGSÜBERSICHT',reports:'BERICHTSWESEN',archive:'ARCHIV',settings:'SYSTEMKONFIGURATION'};
+ document.getElementById('crumb').textContent='COMMAND CENTER / '+titles[page];
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ document.getElementById('sidebar').classList.remove('open');
+ const pages={dashboard:dashboardPage,subjects:subjectsPage,lessons:lessonsPage,tasks:tasksPage,learning:learningPage,exams:examsPage,reports:reportsPage,archive:archivePage,settings:settingsPage};
+ c.innerHTML=pages[page]();wire();
+}
+
+function dashboardPage(){
+ const open=db.tasks.filter(x=>x.status!=='Erledigt').length,exams=db.exams.filter(x=>x.status!=='Geschrieben').length,unclear=db.learning.filter(x=>x.status!=='Beherrscht').length;
+ const todayLessons=db.lessons.filter(x=>x.date===today());
+ const recent=db.activity.slice(0,6);
+ const who=[db.prefs.userName,db.prefs.schoolClass].filter(Boolean).join(' · ');
+ return head('NORTHSTAR COMMAND · OPERATIONS','Leitstelle',who?`${who} · Zentrale Übersicht deiner schulischen Vorgänge.`:'Zentrale Übersicht deiner schulischen Vorgänge und Tagesplanung.',btn('＋ Neuer Unterrichtseintrag','newLesson',true)+btn('＋ Neue Aufgabe','newTask'))+
+ `<div class="grid stats">${stat('Aktive Fachakten',db.subjects.filter(x=>x.active).length,'Registrierte Unterrichtsfächer')}${stat('Offene Aufgaben',open,'Noch zu bearbeiten')}${stat('Lernvorgänge',unclear,'Themen mit Übungsbedarf')}${stat('Anstehende Prüfungen',exams,'Noch nicht geschrieben')}</div>
+ <div class="grid two">
+  <section class="card section"><div class="sectionhead"><h2>TAGESLAGE · ${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long'})}</h2><small>${todayLessons.length} PROTOKOLLIERTE STUNDEN</small></div>
+   ${todayLessons.length?todayLessons.slice(0,5).map(x=>`<div class="rowitem"><div><div class="itemtitle">${esc(subjectName(x.subject))} · ${esc(x.topic||'Unterrichtseintrag')}</div><div class="itemmeta">${esc(x.time||'Keine Uhrzeit')} · ${esc(x.content||'')}</div></div><span class="mono">${esc(x.id)}</span></div>`).join(''):empty('Noch keine Unterrichtsstunden für heute dokumentiert.')}
+  </section>
+  <section class="card section"><div class="sectionhead"><h2>OFFENE VORGÄNGE</h2><small>PRIORITÄT</small></div>
+   ${db.tasks.filter(x=>x.status!=='Erledigt').slice(0,5).map(x=>`<div class="rowitem"><div><div class="itemtitle">${esc(x.title)}</div><div class="itemmeta">${esc(subjectName(x.subject))} · Fällig: ${esc(x.due||'nicht festgelegt')}</div></div>${badge(x.status)}</div>`).join('')||empty('Keine offenen Aufgaben eingetragen.')}
+  </section>
+ </div>
+ <div class="grid two" style="margin-top:13px">
+  <section class="card section"><div class="sectionhead"><h2>SYSTEMAKTIVITÄT</h2><small>LETZTE EINTRÄGE</small></div>
+  ${recent.map(x=>`<div class="rowitem"><div><div class="itemtitle">${esc(x.action)}</div><div class="itemmeta">${esc(x.detail)}</div></div><span class="itemmeta">${new Date(x.date).toLocaleString('de-DE')}</span></div>`).join('')||empty('Noch keine Systemaktivität.')}</section>
+  <section class="card section"><div class="sectionhead"><h2>KURZBEFEHLE</h2><small>NEUEN VORGANG ANLEGEN</small></div>
+   <div class="grid three"><button class="btn" data-action="newSubject">＋ Fachakte</button><button class="btn" data-action="newLesson">＋ Unterricht</button><button class="btn" data-action="newTask">＋ Aufgabe</button><button class="btn" data-action="newLearning">＋ Lernvorgang</button><button class="btn" data-action="newExam">＋ Prüfung</button><button class="btn" data-action="export">⇩ Datensicherung</button></div>
+   <div class="notice" style="margin-top:15px">Hinweis: Dies ist ein privates Schulorganisationssystem. Alle Aktenzeichen sind interne Kennungen deiner eigenen Einträge.</div>
+  </section>
+ </div><footer>NORTHSTAR COMMAND · PRIVATE SCHOOL OPERATIONS · VERSION 1.1.0</footer>`;
+}
+
+function subjectsPage(){
+ return head('STAMMDATEN · REGISTER 01','Fachakten','Jedes Fach erhält eine eindeutige, dauerhafte Fachnummer.',btn('＋ Neue Fachakte','newSubject',true))+
+ `<div class="card section"><div class="toolbar"><input id="subjectSearch" placeholder="Fachname oder Aktenzeichen suchen …"></div><div class="tablewrap"><table><thead><tr><th>AKTENZEICHEN</th><th>FACH</th><th>LEHRKRAFT</th><th>RAUM</th><th>STATUS</th><th>AKTION</th></tr></thead><tbody id="subjectRows">${subjectRows(db.subjects)}</tbody></table></div></div>`;
+}
+function subjectRows(arr){return arr.map(s=>`<tr><td class="mono">${s.id}</td><td><strong>${esc(s.name)}</strong></td><td>${esc(s.teacher||'—')}</td><td>${esc(s.room||'—')}</td><td>${badge(s.active?'Aktiv':'Archiviert')}</td><td><button class="btn ghost" data-action="viewSubject" data-id="${s.id}">Akte öffnen</button></td></tr>`).join('')||`<tr><td colspan="6">${empty('Keine Fachakten gefunden.')}</td></tr>`}
+function lessonsPage(){return head('DOKUMENTATION · REGISTER 02','Unterrichtsprotokoll','Jede Unterrichtsstunde erhält eine eigene Vorgangsnummer.',btn('＋ Unterricht dokumentieren','newLesson',true))+
+ `<div class="card section"><div class="tablewrap"><table><thead><tr><th>VORGANGSNUMMER</th><th>DATUM / ZEIT</th><th>FACH</th><th>THEMA</th><th>HAUSAUFGABE</th></tr></thead><tbody>${db.lessons.map(x=>`<tr><td class="mono">${x.id}</td><td>${esc(x.date)}<br>${esc(x.time||'')}</td><td>${esc(subjectName(x.subject))}</td><td>${esc(x.topic||'—')}</td><td>${esc(x.homework||'—')}</td></tr>`).join('')||`<tr><td colspan="5">${empty('Noch keine Unterrichtseinträge vorhanden.')}</td></tr>`}</tbody></table></div></div>`}
+function tasksPage(){return head('VORGANGSBEARBEITUNG · REGISTER 03','Aufgabenverwaltung','Aufgaben, Fristen, Prioritäten und Bearbeitungsstatus.',btn('＋ Neue Aufgabe','newTask',true))+
+ `<div class="card section"><div class="tablewrap"><table><thead><tr><th>VORGANG</th><th>AUFGABE</th><th>FACH</th><th>FÄLLIG</th><th>PRIORITÄT</th><th>STATUS</th><th></th></tr></thead><tbody>${db.tasks.map(x=>`<tr><td class="mono">${x.id}</td><td><strong>${esc(x.title)}</strong><div class="itemmeta">${esc(x.note||'')}</div></td><td>${esc(subjectName(x.subject))}</td><td>${esc(x.due||'—')}</td><td>${esc(x.priority)}</td><td>${badge(x.status)}</td><td><button class="btn ghost" data-action="cycleTask" data-id="${x.id}">Status ändern</button></td></tr>`).join('')||`<tr><td colspan="7">${empty('Keine Aufgaben registriert.')}</td></tr>`}</tbody></table></div></div>`}
+function learningPage(){return head('LERNMANAGEMENT · REGISTER 04','Lernlabor','Unklare Themen erfassen, Lernschritte planen und Fortschritt dokumentieren.',btn('＋ Lernvorgang anlegen','newLearning',true))+
+ `<div class="card section"><div class="tablewrap"><table><thead><tr><th>VORGANG</th><th>THEMA</th><th>FACH</th><th>VERSTÄNDNIS</th><th>NÄCHSTER LERNSCHRITT</th><th>STATUS</th></tr></thead><tbody>${db.learning.map(x=>`<tr><td class="mono">${x.id}</td><td><strong>${esc(x.topic)}</strong><div class="itemmeta">${esc(x.unclear||'')}</div></td><td>${esc(subjectName(x.subject))}</td><td>${esc(x.understanding)}</td><td>${esc(x.next||'—')}</td><td>${badge(x.status)}</td></tr>`).join('')||`<tr><td colspan="6">${empty('Noch keine Lernvorgänge vorhanden.')}</td></tr>`}</tbody></table></div></div>`}
+function examsPage(){return head('TERMINKALENDER · REGISTER 05','Prüfungsübersicht','Klassenarbeiten, Tests und Lerntermine im Überblick.',btn('＋ Prüfung eintragen','newExam',true))+
+ `<div class="card section"><div class="tablewrap"><table><thead><tr><th>VORGANG</th><th>PRÜFUNG</th><th>FACH</th><th>DATUM</th><th>STATUS</th></tr></thead><tbody>${db.exams.map(x=>`<tr><td class="mono">${x.id}</td><td>${esc(x.title)}</td><td>${esc(subjectName(x.subject))}</td><td>${esc(x.date)}</td><td>${badge(x.status)}</td></tr>`).join('')||`<tr><td colspan="5">${empty('Keine Prüfungen eingetragen.')}</td></tr>`}</tbody></table></div></div>`}
+
+function reportsPage(){return head('AUSWERTUNG · REGISTER 06','Berichte & Auswertung','Zusammenfassung deiner dokumentierten Schulaktivitäten.',btn('⇩ Als PDF speichern','reportPdf',true)+btn('⇩ Bericht (TXT)','reportExport'))+
+ `<div class="grid stats">${stat('Unterrichtseinträge',db.lessons.length,'Gesamt dokumentiert')}${stat('Aufgaben erledigt',db.tasks.filter(x=>x.status==='Erledigt').length,'Abgeschlossene Aufgaben')}${stat('Lernziele beherrscht',db.learning.filter(x=>x.status==='Beherrscht').length,'Als sicher markiert')}${stat('Prüfungen erfasst',db.exams.length,'Gesamt eingetragen')}</div>
+ <section class="card section"><div class="sectionhead"><h2>AKTIVITÄTSPROTOKOLL</h2><small>LOKALE SYSTEMHISTORIE</small></div>${db.activity.map(x=>`<div class="rowitem"><div><div class="itemtitle">${esc(x.action)}</div><div class="itemmeta">${esc(x.detail)}</div></div><span class="itemmeta">${new Date(x.date).toLocaleString('de-DE')}</span></div>`).join('')||empty('Noch keine Aktivitäten.')}</section>`}
+
+function archivePage(){return head('ARCHIVIERUNG · REGISTER 07','Archiv','Hier können später abgeschlossene Fachakten und Vorgänge eingesehen werden.')+
+ `<div class="notice">In dieser Version werden abgeschlossene Aufgaben weiterhin in der Aufgabenverwaltung angezeigt.</div><section class="card section"><div class="sectionhead"><h2>ABGESCHLOSSENE AUFGABEN</h2></div>${db.tasks.filter(x=>x.status==='Erledigt').map(x=>`<div class="rowitem"><div><div class="itemtitle">${esc(x.title)}</div><div class="itemmeta">${esc(x.id)} · ${esc(subjectName(x.subject))}</div></div>${badge(x.status)}</div>`).join('')||empty('Noch keine abgeschlossenen Aufgaben.')}</section>`}
+
+function settingsPage(){
+ const p=db.prefs;
+ return head('SYSTEMKONFIGURATION · REGISTER 08','Einstellungen','Navigation, Profil, Datensicherung und lokale Systeminformationen.')+
+ `<div class="grid two">
+  <section class="card section">
+   <div class="sectionhead"><h2>NAVIGATION & DOCK</h2><small>ANZEIGE</small></div>
+   <div class="field"><label>Leisten-Position</label><select id="prefNavMode"><option value="sidebar" ${p.navMode==='sidebar'?'selected':''}>Seitenleiste (Links)</option><option value="dock" ${p.navMode==='dock'?'selected':''}>Unteres Dock</option></select></div>
+   <div class="field"><label>Mobilgeräte (≤ 850px)</label><select id="prefAutoDock"><option value="1" ${p.autoDockMobile?'selected':''}>Automatisch als unteres Dock anzeigen</option><option value="0" ${!p.autoDockMobile?'selected':''}>Auswahl oben beibehalten</option></select></div>
+   <div class="field"><label>Startansicht beim Öffnen</label><select id="prefStartPage"><option value="dashboard" ${p.startPage==='dashboard'?'selected':''}>Leitstelle</option><option value="subjects" ${p.startPage==='subjects'?'selected':''}>Fachakten</option><option value="lessons" ${p.startPage==='lessons'?'selected':''}>Unterrichtsprotokoll</option><option value="tasks" ${p.startPage==='tasks'?'selected':''}>Aufgabenverwaltung</option><option value="learning" ${p.startPage==='learning'?'selected':''}>Lernlabor</option><option value="exams" ${p.startPage==='exams'?'selected':''}>Prüfungsübersicht</option></select></div>
+  </section>
+  <section class="card section">
+   <div class="sectionhead"><h2>SCHÜLERPROFIL (FÜR PDF)</h2><small>KOPFZEILE</small></div>
+   <div class="field"><label>Name</label><input id="prefUserName" placeholder="z. B. Max Mustermann" value="${esc(p.userName)}"></div>
+   <div class="field"><label>Klasse / Jahrgang</label><input id="prefSchoolClass" placeholder="z. B. 10b / Berufliches Gymnasium" value="${esc(p.schoolClass)}"></div>
+   <div class="actions">${btn('Einstellungen speichern','savePrefs',true)}</div>
+  </section>
+ </div>
+ <div class="grid two" style="margin-top:13px">
+  <section class="card section"><div class="sectionhead"><h2>DATENSICHERUNG</h2></div><p class="sub">Exportiere deine Daten regelmäßig als JSON-Datei. Damit kannst du sie später wiederherstellen oder auf ein anderes Gerät übertragen.</p><div class="actions">${btn('⇩ Backup herunterladen','export',true)}<label class="btn ghost" for="importFile">⇧ Backup importieren</label><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div></section>
+  <section class="card section"><div class="sectionhead"><h2>SYSTEMINFORMATION</h2></div><div class="kv"><span>Produkt</span><strong>NORTHSTAR COMMAND</strong></div><div class="kv"><span>Version</span><strong>1.1.0 · BETA</strong></div><div class="kv"><span>Speicherung</span><strong>Lokaler Browserspeicher</strong></div><div class="kv"><span>Fachakten</span><strong>${db.subjects.length}</strong></div><div class="kv"><span>Datensätze</span><strong>${db.lessons.length+db.tasks.length+db.learning.length+db.exams.length}</strong></div></section>
+ </div>
+ <section class="card section" style="margin-top:13px"><div class="sectionhead"><h2>DATENVERWALTUNG</h2></div><div class="notice">Achtung: Beim Zurücksetzen werden alle lokal gespeicherten Einträge gelöscht. Erstelle vorher ein Backup.</div><button class="btn danger" data-action="reset">Lokale Daten zurücksetzen</button></section>`;
+}
+
+function openModal(title,body,save,extraFoot=''){
+ document.getElementById('modalTitle').textContent=title;
+ document.getElementById('modalBody').innerHTML=body;
+ modalSave=save;
+ const foot=document.getElementById('modalFoot');
+ foot.innerHTML=extraFoot+`<button class="btn ghost" id="cancelModal">Abbrechen</button><button class="btn primary" id="saveModal">Eintrag speichern</button>`;
+ document.getElementById('cancelModal').onclick=closeModal;
+ document.getElementById('saveModal').onclick=()=>{if(modalSave)modalSave(formData())};
+ document.getElementById('modalback').classList.add('show');
+}
+function closeModal(){document.getElementById('modalback').classList.remove('show');modalSave=null}
+function field(label,name,placeholder='',type='text',value=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" placeholder="${placeholder}" value="${esc(value)}"></div>`}
+function selectField(label,name,options){return `<div class="field"><label>${label}</label><select name="${name}">${options}</select></div>`}
+function textareaField(label,name,placeholder=''){return `<div class="field full"><label>${label}</label><textarea name="${name}" placeholder="${placeholder}"></textarea></div>`}
+function formData(){const f=document.getElementById('modalBody');return Object.fromEntries(new FormData(f.querySelector('form')))}
+
+function newSubject(){openModal('NEUE FACHAKTE · STAMMDATEN',`<form><div class="notice">Das System vergibt beim Speichern automatisch die nächste freie Fachnummer.</div><div class="formgrid">${field('Fachname *','name','z. B. Wirtschaftslehre')}${field('Lehrkraft','teacher','Name der Lehrkraft')}${field('Raum','room','z. B. B204')}${field('Stundenplan','schedule','z. B. Montag, 2. Stunde')}${textareaField('Bemerkungen','notes','Zusätzliche Informationen')}</div></form>`,d=>{if(!d.name?.trim())return alert('Bitte einen Fachnamen eingeben.');const id=nextId('NS-FACH',db.subjects);db.subjects.push({id,name:d.name.trim(),teacher:d.teacher,room:d.room,schedule:d.schedule,notes:d.notes,active:true});log('Fachakte angelegt',`${id} · ${d.name}`);closeModal();render()})}
+function newLesson(){openModal('UNTERRICHTSPROTOKOLL · NEUER VORGANG',`<form><div class="notice">Der Unterrichtseintrag erhält eine automatische Vorgangsnummer und wird mit der gewählten Fachakte verknüpft.</div><div class="formgrid">${selectField('Fach *','subject',subjectSelect())}${field('Datum','date','', 'date',today())}${field('Uhrzeit','time','', 'time')}${field('Thema / Unterrichtsinhalt','topic','Thema der Stunde')}${textareaField('Was haben wir gemacht?','content','Inhalte und Ablauf der Stunde')}${textareaField('Was kommt als Nächstes?','next','Ausblick')}${textareaField('Hausaufgaben','homework','Aufgabe und Seite / Nummer')}</div></form>`,d=>{if(!d.subject)return alert('Bitte ein Fach auswählen.');const id=nextId('NS-UNT',db.lessons);db.lessons.unshift({id,...d});log('Unterricht dokumentiert',`${id} · ${subjectName(d.subject)}`);closeModal();render()})}
+function newTask(){openModal('AUFGABENVERWALTUNG · NEUER VORGANG',`<form><div class="formgrid">${field('Aufgabe *','title','z. B. Übungsblatt bearbeiten')}${selectField('Fach','subject',subjectSelect())}${field('Fällig am','due','','date')}${selectField('Priorität','priority','<option>Normal</option><option>Hoch</option><option>Niedrig</option>')}${selectField('Status','status','<option>Offen</option><option>In Bearbeitung</option><option>Erledigt</option>')}${textareaField('Notiz','note','Weitere Angaben')}</div></form>`,d=>{if(!d.title?.trim())return alert('Bitte eine Aufgabe eingeben.');const id=nextId('NS-AFG',db.tasks);db.tasks.unshift({id,...d});log('Aufgabe angelegt',`${id} · ${d.title}`);closeModal();render()})}
+function newLearning(){openModal('LERNLABOR · NEUER LERNVORGANG',`<form><div class="formgrid">${field('Lernthema *','topic','z. B. Satz von Vieta')}${selectField('Fach','subject',subjectSelect())}${selectField('Verständnis','understanding','<option>Noch unklar</option><option>Teilweise verstanden</option><option>Sicher</option>')}${selectField('Status','status','<option>Offen</option><option>In Arbeit</option><option>Beherrscht</option>')}${textareaField('Was habe ich nicht verstanden?','unclear','Beschreibe die Schwierigkeit')}${textareaField('Was muss ich üben?','practice','Übungsbedarf')}${textareaField('Nächster Lernschritt','next','Was machst du als Nächstes?')}</div></form>`,d=>{if(!d.topic?.trim())return alert('Bitte ein Lernthema eingeben.');const id=nextId('NS-LRN',db.learning);db.learning.unshift({id,...d});log('Lernvorgang angelegt',`${id} · ${d.topic}`);closeModal();render()})}
+function newExam(){openModal('PRÜFUNGSÜBERSICHT · NEUER TERMIN',`<form><div class="formgrid">${field('Prüfung / Thema *','title','z. B. Klassenarbeit Kapitel 3')}${selectField('Fach','subject',subjectSelect())}${field('Prüfungsdatum','date','','date')}${selectField('Status','status','<option>Geplant</option><option>Geschrieben</option>')}${textareaField('Lernhinweise','note','Was musst du vorbereiten?')}</div></form>`,d=>{if(!d.title?.trim())return alert('Bitte einen Prüfungstitel eingeben.');const id=nextId('NS-PRF',db.exams);db.exams.unshift({id,...d});log('Prüfung eingetragen',`${id} · ${d.title}`);closeModal();render()})}
+
+function viewSubject(id){
+ const s=db.subjects.find(x=>x.id===id);if(!s)return;
+ const lessons=db.lessons.filter(x=>x.subject===id),tasks=db.tasks.filter(x=>x.subject===id),learning=db.learning.filter(x=>x.subject===id),exams=db.exams.filter(x=>x.subject===id);
+ openModal(
+  'FACHAKTE · '+s.id,
+  `<div class="notice">STAMMAKTE · ${s.active?'AKTIV':'ARCHIVIERT'}</div><div class="kv"><span>Fachbezeichnung</span><strong>${esc(s.name)}</strong></div><div class="kv"><span>Lehrkraft</span>${esc(s.teacher||'Nicht eingetragen')}</div><div class="kv"><span>Raum</span>${esc(s.room||'Nicht eingetragen')}</div><div class="kv"><span>Stundenplan</span>${esc(s.schedule||'Nicht eingetragen')}</div><div class="kv"><span>Unterrichtseinträge</span>${lessons.length}</div><div class="kv"><span>Aufgaben</span>${tasks.length}</div><div class="kv"><span>Lernvorgänge</span>${learning.length}</div><div class="kv"><span>Prüfungen</span>${exams.length}</div><p class="sub">${esc(s.notes||'Keine Bemerkungen hinterlegt.')}</p>`,
+  ()=>closeModal(),
+  `<button type="button" class="btn" id="pdfSubjectBtn">⇩ Akte als PDF speichern</button>`
+ );
+ document.getElementById('saveModal').textContent='Schließen';
+ document.getElementById('pdfSubjectBtn').onclick=()=>exportSubjectPdf(s.id);
+}
+
+function profileMetaLine(){
+ const parts=[db.prefs.userName,db.prefs.schoolClass,'Erstellt: '+new Date().toLocaleString('de-DE')].filter(Boolean);
+ return parts.join(' · ');
+}
+
+function printHtmlPdf(docTitle,htmlBody){
+ document.title=docTitle;
+ document.getElementById('pdfSheet').innerHTML=htmlBody;
+ window.print();
+ setTimeout(()=>{document.title='NORTHSTAR COMMAND · School Operations'},400);
+}
+
+function exportSubjectPdf(id){
+ const s=db.subjects.find(x=>x.id===id);if(!s)return;
+ const lessons=db.lessons.filter(x=>x.subject===id);
+ const tasks=db.tasks.filter(x=>x.subject===id);
+ const learning=db.learning.filter(x=>x.subject===id);
+ const exams=db.exams.filter(x=>x.subject===id);
+ log('Akte als PDF exportiert',`${s.id} · ${s.name}`);
+ printHtmlPdf(
+  `${s.id}_${s.name}`,
+  `<div class="pdf-head"><div><small>NORTHSTAR COMMAND · FACHAKTE</small><h1>${esc(s.name)} (${esc(s.id)})</h1></div><small>${esc(profileMetaLine())}</small></div>
+   <div class="pdf-block"><h2>Stammdaten</h2>
+    <div class="pdf-row"><strong>Lehrkraft:</strong> ${esc(s.teacher||'—')} · <strong>Raum:</strong> ${esc(s.room||'—')} · <strong>Stundenplan:</strong> ${esc(s.schedule||'—')}</div>
+    <div class="pdf-row"><strong>Bemerkungen:</strong> ${esc(s.notes||'Keine Bemerkungen')}</div>
+   </div>
+   <div class="pdf-block"><h2>Unterrichtsprotokoll (${lessons.length})</h2>${lessons.length?lessons.map(x=>`<div class="pdf-row"><strong>${esc(x.date)}</strong> · ${esc(x.topic||'Ohne Thema')} — ${esc(x.content||'')} ${x.homework?`(HA: ${esc(x.homework)})`:''}</div>`).join(''):'<div class="pdf-row">Keine Einträge.</div>'}</div>
+   <div class="pdf-block"><h2>Aufgaben (${tasks.length})</h2>${tasks.length?tasks.map(x=>`<div class="pdf-row"><strong>${esc(x.title)}</strong> · Status: ${esc(x.status)} · Fällig: ${esc(x.due||'—')}</div>`).join(''):'<div class="pdf-row">Keine Aufgaben.</div>'}</div>
+   <div class="pdf-block"><h2>Lernlabor (${learning.length})</h2>${learning.length?learning.map(x=>`<div class="pdf-row"><strong>${esc(x.topic)}</strong> · Verständnis: ${esc(x.understanding)} · Status: ${esc(x.status)}</div>`).join(''):'<div class="pdf-row">Keine Lernvorgänge.</div>'}</div>
+   <div class="pdf-block"><h2>Prüfungen (${exams.length})</h2>${exams.length?exams.map(x=>`<div class="pdf-row"><strong>${esc(x.title)}</strong> · Datum: ${esc(x.date||'—')} · Status: ${esc(x.status)}</div>`).join(''):'<div class="pdf-row">Keine Prüfungen.</div>'}</div>`
+ );
+}
+
+function exportReportPdf(){
+ log('Gesamtbericht als PDF exportiert',today());
+ printHtmlPdf(
+  `NORTHSTAR_Bericht_${today()}`,
+  `<div class="pdf-head"><div><small>NORTHSTAR COMMAND · AUSWERTUNG & BERICHT</small><h1>Schulbericht · ${esc(today())}</h1></div><small>${esc(profileMetaLine())}</small></div>
+   <div class="pdf-block"><h2>Kennzahlen</h2>
+    <div class="pdf-row">Fachakten: <strong>${db.subjects.length}</strong> · Unterrichtsstunden: <strong>${db.lessons.length}</strong> · Aufgaben: <strong>${db.tasks.length}</strong> · Lernvorgänge: <strong>${db.learning.length}</strong> · Prüfungen: <strong>${db.exams.length}</strong></div>
+   </div>
+   <div class="pdf-block"><h2>Unterrichtsprotokoll</h2>${db.lessons.length?db.lessons.map(x=>`<div class="pdf-row"><strong>${esc(x.id)}</strong> · ${esc(x.date)} · ${esc(subjectName(x.subject))} · ${esc(x.topic||'—')}</div>`).join(''):'<div class="pdf-row">Keine Einträge.</div>'}</div>
+   <div class="pdf-block"><h2>Aufgaben</h2>${db.tasks.length?db.tasks.map(x=>`<div class="pdf-row"><strong>${esc(x.id)}</strong> · ${esc(x.title)} · ${esc(subjectName(x.subject))} · ${esc(x.status)} (${esc(x.due||'ohne Frist')})</div>`).join(''):'<div class="pdf-row">Keine Aufgaben.</div>'}</div>
+   <div class="pdf-block"><h2>Lernlabor</h2>${db.learning.length?db.learning.map(x=>`<div class="pdf-row"><strong>${esc(x.id)}</strong> · ${esc(x.topic)} · ${esc(subjectName(x.subject))} · ${esc(x.status)}</div>`).join(''):'<div class="pdf-row">Keine Lernvorgänge.</div>'}</div>
+   <div class="pdf-block"><h2>Prüfungen</h2>${db.exams.length?db.exams.map(x=>`<div class="pdf-row"><strong>${esc(x.id)}</strong> · ${esc(x.title)} · ${esc(subjectName(x.subject))} · ${esc(x.date||'—')}</div>`).join(''):'<div class="pdf-row">Keine Prüfungen.</div>'}</div>`
+ );
+}
+
+function wire(){
+ document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});
+ document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>action(b.dataset.action,b.dataset.id));
+ const ss=document.getElementById('subjectSearch');if(ss)ss.oninput=()=>{const q=ss.value.toLowerCase();document.getElementById('subjectRows').innerHTML=subjectRows(db.subjects.filter(s=>(s.name+' '+s.id).toLowerCase().includes(q)))};
+ const imp=document.getElementById('importFile');if(imp)imp.onchange=importBackup;
+ const navSel=document.getElementById('prefNavMode');
+ if(navSel)navSel.onchange=()=>{db.prefs.navMode=navSel.value;persist();applyLayout();log('Navigation geändert',navSel.value==='dock'?'Unteres Dock':'Seitenleiste')};
+ const dockSel=document.getElementById('prefAutoDock');
+ if(dockSel)dockSel.onchange=()=>{db.prefs.autoDockMobile=dockSel.value==='1';persist();applyLayout()};
+ const startSel=document.getElementById('prefStartPage');
+ if(startSel)startSel.onchange=()=>{db.prefs.startPage=startSel.value;persist()};
+}
+
+function savePrefs(){
+ const u=document.getElementById('prefUserName');
+ const c=document.getElementById('prefSchoolClass');
+ if(u)db.prefs.userName=u.value.trim();
+ if(c)db.prefs.schoolClass=c.value.trim();
+ persist();
+ log('Einstellungen gespeichert',[db.prefs.userName,db.prefs.schoolClass].filter(Boolean).join(' · ')||'Profil aktualisiert');
+ alert('Einstellungen gespeichert.');
+ render();
+}
+
+function action(a,id){
+ if(a==='newSubject')newSubject();if(a==='newLesson')newLesson();if(a==='newTask')newTask();if(a==='newLearning')newLearning();if(a==='newExam')newExam();if(a==='viewSubject')viewSubject(id);
+ if(a==='cycleTask'){const t=db.tasks.find(x=>x.id===id);if(t){t.status=t.status==='Offen'?'In Bearbeitung':t.status==='In Bearbeitung'?'Erledigt':'Offen';log('Aufgabenstatus geändert',`${t.id} · ${t.status}`);persist();render()}}
+ if(a==='savePrefs')savePrefs();
+ if(a==='reportPdf')exportReportPdf();
+ if(a==='export')exportBackup();if(a==='reportExport')exportReport();
+ if(a==='reset'&&confirm('Wirklich alle lokalen Daten zurücksetzen? Erstelle vorher ein Backup.')){db=structuredClone(seed);persist();log('System zurückgesetzt','Lokale Daten wurden auf den Startzustand gesetzt.');render()}
+}
+
+function exportBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});download(blob,'northstar-backup-'+today()+'.json')}
+function exportReport(){const lines=['NORTHSTAR COMMAND · SCHULBERICHT','Erstellt: '+new Date().toLocaleString('de-DE'),'','FACHAKTEN',...db.subjects.map(s=>`${s.id} | ${s.name}`),'','UNTERRICHT',...db.lessons.map(x=>`${x.id} | ${x.date} | ${subjectName(x.subject)} | ${x.topic||''} | ${x.homework||''}`),'','AUFGABEN',...db.tasks.map(x=>`${x.id} | ${x.title} | ${subjectName(x.subject)} | ${x.status} | ${x.due||''}`),'','LERNLABOR',...db.learning.map(x=>`${x.id} | ${x.topic} | ${subjectName(x.subject)} | ${x.status}`),'','PRÜFUNGEN',...db.exams.map(x=>`${x.id} | ${x.title} | ${subjectName(x.subject)} | ${x.date||''}`)];download(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}),'northstar-schulbericht-'+today()+'.txt')}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function importBackup(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.subjects||!x.tasks||!x.lessons)throw Error();x.prefs=Object.assign(structuredClone(defaultPrefs),x.prefs||{});if(confirm('Backup importieren und aktuelle Daten ersetzen?')){db=x;persist();log('Backup importiert',file.name);render();alert('Backup erfolgreich importiert.')}}catch(err){alert('Datei ist kein gültiges NORTHSTAR-Backup.')}};r.readAsText(file)}
+
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('closeModal').onclick=closeModal;
+document.getElementById('modalback').addEventListener('click',e=>{if(e.target.id==='modalback')closeModal()});
+window.addEventListener('resize',applyLayout);
+function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('dateNow').textContent=d.toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'numeric'});}
+tick();setInterval(tick,1000);render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load', () => {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+ });
+}
+</script>
+</body>
+</html>
